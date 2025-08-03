@@ -1,0 +1,21 @@
+<mapper namespace="com.example.proj3.dao.StudentDAO">
+    <select id="getAllStudents" resultType="StudentDTO">
+        SELECT * FROM student
+    </select>
+
+    <select id="getStudentById" parameterType="int" resultType="StudentDTO">
+        SELECT * FROM student WHERE id = #{id}
+    </select>
+
+    <insert id="insertStudent" parameterType="StudentDTO">
+        INSERT INTO student (name, email) VALUES (#{name}, #{email})
+    </insert>
+
+    <update id="updateStudent" parameterType="StudentDTO">
+        UPDATE student SET name = #{name}, email = #{email} WHERE id = #{id}
+    </update>
+
+    <delete id="deleteStudent" parameterType="int">
+        DELETE FROM student WHERE id = #{id}
+    </delete>
+</mapper>
